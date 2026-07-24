@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASC Employee Bio Questionnaire</title>
+  <meta name="description" content="ASC Process Systems employee biography questionnaire">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+  </head>
+<body>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap");
+    :root {
+      --ink: #0f1922;
+      --navy: #233746;
+      --navy-deep: #0f1922;
+      --gold: #fdc82f;
+      --steel: #5c7080;
+      --steel-light: #b9c4cc;
+      --paper: #f2f0ea;
+      --surface: #fff;
+      --line: #b9c4cc;
+      --euro: "Eurostile", "Eurostile LT Std", "Eurostile Next", "Microgramma D Extended", "Lato", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Lato", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea { font: inherit; }
+    .site-header {
+      align-items: center;
+      background: var(--navy);
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      height: 76px;
+      justify-content: space-between;
+      padding: 0 max(24px, calc((100vw - 1160px) / 2));
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand {
+      align-items: center;
+      display: flex;
+    }
+    .site-header img { display: block; height: auto; width: 138px; }
+    .header-label {
+      color: #fff;
+      font-family: var(--euro);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .hero {
+      background: linear-gradient(105deg, rgba(15,25,34,.98), rgba(35,55,70,.94));
+      border-top: 4px solid var(--gold);
+      color: #fff;
+    }
+    .hero-inner {
+      align-items: end;
+      display: grid;
+      gap: 80px;
+      grid-template-columns: minmax(0,1fr) 370px;
+      margin: auto;
+      max-width: 1160px;
+      padding: 76px 24px 64px;
+    }
+    .kicker, .eyebrow, .example-label {
+      color: var(--gold);
+      font-family: var(--euro);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .16em;
+      margin: 0 0 16px;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 {
+      font-family: var(--euro);
+      letter-spacing: .018em;
+    }
+    h1 {
+      font-size: clamp(42px, 5vw, 66px);
+      line-height: .98;
+      margin: 0;
+      max-width: 680px;
+    }
+    .hero-intro {
+      color: var(--steel-light);
+      font-size: 18px;
+      line-height: 1.65;
+      margin: 28px 0 0;
+      max-width: 680px;
+    }
+    .hero-note {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      display: grid;
+      gap: 10px;
+      padding: 22px;
+    }
+    .hero-note strong { font-family: var(--euro); }
+    .hero-note p { color: var(--steel-light); font-size: 13px; line-height: 1.6; margin: 8px 0 0; }
+    .page-shell { margin: auto; max-width: 1160px; padding: 36px 24px 96px; }
+    .progress-card {
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(15,25,34,.1);
+      display: grid;
+      gap: 16px;
+      grid-template-columns: auto minmax(180px,1fr) auto;
+      margin-bottom: 24px;
+      padding: 19px 22px;
+      position: sticky;
+      top: 76px;
+      z-index: 40;
+    }
+    .progress-label, .progress-count {
+      font-family: var(--euro);
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .progress-label { letter-spacing: .08em; text-transform: uppercase; }
+    .progress-count { color: var(--steel); }
+    .progress-track { background: #dce1e4; height: 6px; overflow: hidden; }
+    .progress-track span { background: var(--gold); display: block; height: 100%; transition: width .2s ease; width: 0; }
+    .bio-guidance {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 330px minmax(0,1fr);
+      margin-bottom: 24px;
+    }
+    .guidance-intro { background: var(--navy); color: #fff; padding: 32px; }
+    .guidance-intro h2 { font-size: 27px; line-height: 1.18; margin: 0; }
+    .guidance-intro > p:last-of-type { color: var(--steel-light); font-size: 14px; line-height: 1.65; margin: 18px 0 24px; }
+    .destination-link {
+      align-items: center;
+      background: var(--gold);
+      color: var(--navy-deep);
+      display: flex;
+      font-family: var(--euro);
+      font-size: 13px;
+      font-weight: 900;
+      justify-content: space-between;
+      letter-spacing: .03em;
+      min-height: 48px;
+      padding: 14px 17px;
+      text-decoration: none;
+    }
+    .examples { display: grid; gap: 16px; grid-template-columns: 2fr 1fr; padding: 28px; }
+    .example {
+      background: #f7f6f2;
+      border-top: 4px solid var(--steel);
+      padding: 22px;
+    }
+    .example.good { border-top-color: var(--gold); }
+    .example-label { color: var(--steel); font-size: 10px; margin-bottom: 10px; }
+    .example h3 { font-size: 21px; margin: 0 0 14px; }
+    .example p, .example blockquote { color: var(--steel); font-size: 13px; line-height: 1.65; }
+    .example .bio-copy { font-style: italic; margin: 0 0 13px; }
+    .example blockquote { border-left: 3px solid var(--steel-light); margin: 0; padding-left: 14px; }
+    .example-note { border-top: 1px solid var(--line); margin: 18px 0 0 !important; padding-top: 16px; }
+    .example-note strong { color: var(--navy); }
+    .questionnaire { display: flex; flex-direction: column; gap: 24px; }
+    .form-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 285px minmax(0,1fr);
+      overflow: hidden;
+    }
+    .section-heading {
+      background: #dce1e0;
+      border-right: 1px solid var(--line);
+      padding: 36px 30px;
+    }
+    .section-number {
+      display: block;
+      font-family: var(--euro);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .15em;
+      margin-bottom: 36px;
+    }
+    .section-heading .eyebrow { color: var(--steel); font-size: 10px; margin-bottom: 8px; }
+    .section-heading h2 { font-size: 24px; line-height: 1.15; margin: 0 0 15px; }
+    .section-heading > p:last-child { color: var(--steel); font-size: 13px; line-height: 1.6; margin: 0; }
+    .fields { display: grid; gap: 27px; padding: 38px 40px 44px; }
+    .field { display: block; }
+    .field-label {
+      align-items: flex-start;
+      display: flex;
+      font-size: 14px;
+      font-weight: 700;
+      gap: 16px;
+      justify-content: space-between;
+      line-height: 1.5;
+      margin-bottom: 9px;
+    }
+    .required { color: var(--gold); }
+    .optional {
+      background: #e2e6e8;
+      color: var(--steel);
+      flex: 0 0 auto;
+      font-family: var(--euro);
+      font-size: 10px;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: .08em;
+      line-height: 20px;
+      padding: 0 8px;
+      text-transform: uppercase;
+    }
+    .hint { color: var(--steel); display: block; font-size: 12px; line-height: 1.55; margin: -3px 0 10px; }
+    .quick-options { align-items: center; display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 12px; }
+    .quick-options > span { color: var(--steel); font-size: 11px; font-weight: 700; margin-right: 2px; }
+    .quick-options button { background: #fff; border: 1px solid var(--steel-light); color: var(--navy); cursor: pointer; font-size: 11px; font-weight: 700; min-height: 32px; padding: 6px 10px; }
+    .quick-options button:hover, .quick-options button:focus-visible { background: var(--navy); border-color: var(--navy); color: #fff; }
+    input, textarea {
+      background: #f8f7f4;
+      border: 0;
+      border-bottom: 1px solid var(--navy-deep);
+      border-radius: 0;
+      color: var(--ink);
+      min-height: 48px;
+      outline: none;
+      padding: 14px 16px;
+      width: 100%;
+    }
+    textarea { line-height: 1.55; min-height: 124px; resize: vertical; }
+    input:focus, textarea:focus { background: #fff; box-shadow: inset 0 0 0 2px var(--navy); }
+    .submit-card {
+      align-items: center;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      justify-content: space-between;
+      padding: 40px;
+    }
+    .submit-card h2 { font-size: 24px; margin: 0 0 9px; }
+    .submit-card p:last-child { color: var(--steel-light); font-size: 13px; line-height: 1.6; margin: 0; }
+    .submit-button {
+      background: var(--gold);
+      border: 0;
+      color: var(--navy-deep);
+      cursor: pointer;
+      font-family: var(--euro);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .03em;
+      min-height: 48px;
+      padding: 15px 20px;
+      white-space: nowrap;
+    }
+    .submit-button:disabled { cursor: wait; opacity: .68; }
+    .submit-error {
+      color: #fff3c4 !important;
+      flex: 1 0 100%;
+      font-weight: 700;
+      margin: 0 !important;
+    }
+    .success-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 56px;
+      text-align: center;
+    }
+    .success-card h2 { font-size: 34px; margin: 0 0 16px; }
+    .success-card p { color: var(--steel); font-size: 16px; line-height: 1.65; margin: 0; }
+    .success-card .kicker { color: var(--navy); font-weight: 900; }
+    footer {
+      background: var(--navy-deep);
+      color: var(--steel-light);
+      display: flex;
+      font-family: var(--euro);
+      font-size: 11px;
+      justify-content: space-between;
+      letter-spacing: .08em;
+      padding: 26px max(24px, calc((100vw - 1160px) / 2));
+      text-transform: uppercase;
+    }
+    @media (max-width: 860px) {
+      .hero-inner, .bio-guidance, .form-section { grid-template-columns: 1fr; }
+      .hero-inner { align-items: start; gap: 34px; }
+      .section-heading { border-bottom: 1px solid var(--line); border-right: 0; }
+      .progress-card { grid-template-columns: auto 1fr; }
+    }
+    @media (max-width: 600px) {
+      .site-header { height: 68px; }
+      .header-label { display: none; }
+      .hero-inner { padding: 56px 18px 46px; }
+      .page-shell { padding: 20px 14px 60px; }
+      .progress-card { grid-template-columns: 1fr; top: 68px; }
+      .examples { grid-template-columns: 1fr; padding: 20px; }
+      .fields, .section-heading { padding: 27px 22px 30px; }
+      .submit-card { align-items: stretch; flex-direction: column; padding: 30px 24px; }
+      footer { flex-direction: column; gap: 8px; }
+    }
+  </style>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="ASC Process Systems">
+      <img src="https://asc-employee-bio-questionnaire.neublau.chatgpt.site/ASC-logo.svg" alt="ASC Process Systems" width="138" height="57" style="display:block;width:138px;height:auto">
+    </a>
+    <span class="header-label">Employee profile</span>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div>
+          <p class="kicker">Help us tell your story</p>
+          <h1>Employee Bio Questionnaire</h1>
+          <p class="hero-intro">Your answers will help us create a polished biography for the ASC website—one that reflects your experience, expertise, and impact.</p>
+        </div>
+        <aside class="hero-note">
+          <strong>Before you begin</strong>
+          <p>Only fields marked with an asterisk are required. You may skip any optional question, but the more detail you share, the stronger and more accurate your biography will be.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="page-shell">
+      <aside class="progress-card">
+        <p class="progress-label">Your progress</p>
+        <div class="progress-track" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span></span></div>
+        <p class="progress-count">0 of 4 required fields complete</p>
+      </aside>
+
+      <section class="bio-guidance">
+        <div class="guidance-intro">
+          <p class="kicker">Where this is going</p>
+          <h2>See how your profile will be used.</h2>
+          <p>Your answers will help us create your biography on ASC's Our People page. Use the examples here to judge how much detail to share.</p>
+          <a class="destination-link" href="https://www.aschome.com/index.php/en/about/our-people" target="_blank" rel="noreferrer">
+            View the Our People page <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="examples">
+          <article class="example good">
+            <p class="example-label">Strong example</p>
+            <h3>Andy Meadows</h3>
+            <p class="bio-copy">Andy has been a valued member of the ASC team for over 30 years, serving in multiple roles and capacities throughout his career. His extensive experience, technical knowledge, and deep understanding of ASC's customers and systems have made him an invaluable resource in supporting both internal teams and customers worldwide.</p>
+            <p class="bio-copy">In his current role as Customer Support Manager, Andy is an empathetic and strategic leader who bridges the gap between customer needs and effective business solutions. He is dedicated to delivering exceptional customer experiences by understanding challenges, developing practical solutions, and ensuring customers receive the support needed throughout the lifecycle of their ASC equipment.</p>
+            <p class="bio-copy">In addition to leading the Customer Support team, Andy oversees key areas of ASC's aftermarket business, including Support Plans, Refurbishments, Controls Upgrades, Spare Parts, and Service &amp; Maintenance sales. His leadership and commitment to customer success continue to strengthen ASC's long-standing relationships with customers across the industries we serve.</p>
+            <p class="example-note"><strong>Why it works:</strong> It gives enough detail to show his experience, responsibilities, leadership style, and impact.</p>
+          </article>
+          <article class="example">
+            <p class="example-label">Needs more detail</p>
+            <h3>Greg McCauley</h3>
+            <blockquote>“Greg oversees the Controls and Support departments.”</blockquote>
+            <p class="example-note"><strong>Why it needs more:</strong> It is accurate, but too short to explain his experience, responsibilities, accomplishments, leadership approach, or business impact.</p>
+          </article>
+        </div>
+      </section>
+
+      <form class="questionnaire" method="post">
+        <input type="hidden" name="_subject" value="New ASC Employee Bio Questionnaire">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+
+        <section class="form-section">
+          <div class="section-heading">
+            <span class="section-number">01</span>
+            <p class="eyebrow">About you</p>
+            <h2>Professional profile</h2>
+            <p>Start with the essentials we'll use to introduce you.</p>
+          </div>
+          <div class="fields">
+            <label class="field">
+              <span class="field-label"><span>Full name <i class="required">*</i></span></span>
+              <input name="full_name" type="text" placeholder="First and last name" autocomplete="name" required>
+            </label>
+            <label class="field">
+              <span class="field-label"><span>Current job title at ASC <i class="required">*</i></span></span>
+              <input name="job_title" type="text" placeholder="Your official title" autocomplete="organization-title" required>
+            </label>
+            <label class="field">
+              <span class="field-label"><span>Work email <i class="required">*</i></span></span>
+              <input name="email" type="email" placeholder="name@aschome.com" autocomplete="email" required>
+            </label>
+            <label class="field">
+              <span class="field-label"><span>When did you join ASC? <i class="required">*</i></span></span>
+              <input name="start_date" type="date" required>
+            </label>
+            <label class="field">
+              <span class="field-label"><span>Briefly describe your current role and primary responsibilities.</span><em class="optional">Optional</em></span>
+              <textarea name="current_role" rows="5" placeholder="What do you do, and what are you responsible for?"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label"><span>Which teams, departments, products, services, or business areas do you support or oversee?</span><em class="optional">Optional</em></span>
+              <div class="quick-options" data-target="areas_supported">
+                <span>Quick add:</span>
+                <button type="button" data-value="Engineering">+ Engineering</button>
+                <button type="button" data-value="Manufacturing">+ Manufacturing</button>
+                <button type="button" data-value="Customer Support">+ Customer Support</button>
+                <button type="button" data-value="Controls">+ Controls</button>
+                <button type="button" data-value="Sales">+ Sales</button>
+                <button type="button" data-value="Marketing">+ Marketing</button>
+                <button type="button" data-value="Aftermarket">+ Aftermarket</button>
+                <button type="button" data-value="Field Service">+ Field Service</button>
+                <button type="button" data-value="Project Management">+ Project Management</button>
+              </div>
+              <textarea name="areas_supported" rows="5" placeholder="A short list or a few sentences is perfect."></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading">
+            <span class="section-number">02</span>
+            <p class="eyebrow">Your background</p>
+            <h2>Experience &amp; expertise</h2>
+            <p>Help us understand the experience and knowledge you bring to ASC.</p>
+          </div>
+          <div class="fields">
+            <label class="field">
+              <span class="field-label"><span>What technical knowledge, professional experience, or special expertise do you bring to your position?</span><em class="optional">Optional</em></span>
+              <textarea name="expertise" rows="5" placeholder="Include industries, systems, disciplines, or specialties."></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label"><span>How many years of experience do you have in this industry or professional field?</span><em class="optional">Optional</em></span>
+              <input name="years_experience" type="number" min="0" max="70" step="1" placeholder="Enter number of years">
+            </label>
+            <label class="field">
+              <span class="field-label"><span>What positions or companies did you work for before joining ASC?</span><em class="optional">Optional</em></span>
+              <span class="hint">Include responsibilities that are especially relevant to your current role.</span>
+              <textarea name="previous_experience" rows="5" placeholder="Company, role, and the experience you gained there."></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label"><span>What career accomplishments, major projects, certifications, or areas of specialization should we highlight?</span><em class="optional">Optional</em></span>
+              <textarea name="accomplishments" rows="5" placeholder="Share anything you're especially proud of."></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading">
+            <span class="section-number">03</span>
+            <p class="eyebrow">Your impact</p>
+            <h2>Approach &amp; contribution</h2>
+            <p>Tell us how your work supports customers, colleagues, and ASC's growth.</p>
+          </div>
+          <div class="fields">
+            <label class="field">
+              <span class="field-label"><span>What do you enjoy most about your role or the work ASC does?</span><em class="optional">Optional</em></span>
+              <textarea name="role_enjoyment" rows="5" placeholder="What makes the work meaningful or interesting to you?"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label"><span>How does your work help ASC's customers, internal teams, or overall business growth?</span><em class="optional">Optional</em></span>
+              <textarea name="business_impact" rows="5" placeholder="Describe the difference your work makes."></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label"><span>How would you describe your professional approach or leadership style?</span><em class="optional">Optional</em></span>
+              <span class="hint">Examples: strategic, collaborative, customer-focused, creative, detail-oriented, hands-on, or solutions-driven.</span>
+              <div class="quick-options" data-target="professional_approach">
+                <span>Quick add:</span>
+                <button type="button" data-value="Strategic">+ Strategic</button>
+                <button type="button" data-value="Collaborative">+ Collaborative</button>
+                <button type="button" data-value="Customer-focused">+ Customer-focused</button>
+                <button type="button" data-value="Creative">+ Creative</button>
+                <button type="button" data-value="Detail-oriented">+ Detail-oriented</button>
+                <button type="button" data-value="Hands-on">+ Hands-on</button>
+                <button type="button" data-value="Solutions-driven">+ Solutions-driven</button>
+              </div>
+              <textarea name="professional_approach" rows="5" placeholder="Choose a few qualities and explain how they show up in your work."></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading">
+            <span class="section-number">04</span>
+            <p class="eyebrow">Finishing touches</p>
+            <h2>Personal details</h2>
+            <p>These optional details help make your biography more distinctive and human.</p>
+          </div>
+          <div class="fields">
+            <label class="field">
+              <span class="field-label"><span>Are there any professional interests, creative skills, or relevant hobbies that influence your work?</span><em class="optional">Optional</em></span>
+              <div class="quick-options" data-target="professional_interests">
+                <span>Quick add:</span>
+                <button type="button" data-value="Photography">+ Photography</button>
+                <button type="button" data-value="Mentoring">+ Mentoring</button>
+                <button type="button" data-value="Engineering">+ Engineering</button>
+                <button type="button" data-value="Training">+ Training</button>
+                <button type="button" data-value="Volunteering">+ Volunteering</button>
+                <button type="button" data-value="Process improvement">+ Process improvement</button>
+              </div>
+              <textarea name="professional_interests" rows="5" placeholder="Photography, mentoring, engineering, volunteering, and more."></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label"><span>Is there anything else you would like employees or customers to know about you?</span><em class="optional">Optional</em></span>
+              <textarea name="anything_else" rows="5" placeholder="Add anything we haven't covered."></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="submit-card">
+          <div>
+            <p class="kicker">Ready to submit?</p>
+            <h2>Thank you for helping us tell the ASC story.</h2>
+            <p>Please review your answers before submitting. Your responses will be sent to the ASC Marketing team.</p>
+          </div>
+          <button class="submit-button" type="submit">Submit questionnaire →</button>
+          <p class="submit-error" role="alert" hidden></p>
+        </section>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <span>Employee Bio Questionnaire</span>
+    <span>More detail creates a stronger biography.</span>
+  </footer>
+
+  <script>
+    const form = document.querySelector("form");
+    const required = [...form.querySelectorAll("[required]")];
+    const bar = document.querySelector(".progress-track span");
+    const track = document.querySelector(".progress-track");
+    const count = document.querySelector(".progress-count");
+
+    function updateProgress() {
+      const completed = required.filter(field => field.value.trim()).length;
+      const label = `${completed} of ${required.length} required fields complete`;
+      bar.style.width = `${completed / required.length * 100}%`;
+      count.textContent = label;
+      track.setAttribute("aria-valuenow", completed);
+      track.setAttribute("aria-label", label);
+    }
+
+    form.addEventListener("input", updateProgress);
+    document.querySelectorAll(".quick-options button").forEach(button => {
+      button.addEventListener("click", () => {
+        const group = button.closest(".quick-options");
+        const target = form.elements.namedItem(group.dataset.target);
+        if (!(target instanceof HTMLTextAreaElement)) return;
+
+        const values = target.value.split(",").map(value => value.trim()).filter(Boolean);
+        if (!values.some(value => value.toLowerCase() === button.dataset.value.toLowerCase())) {
+          target.value = [...values, button.dataset.value].join(", ");
+          target.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        target.focus();
+      });
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = form.querySelector(".submit-button");
+      const error = form.querySelector(".submit-error");
+      button.disabled = true;
+      button.textContent = "Sending…";
+      error.hidden = true;
+
+      try {
+        const formData = new FormData(form);
+        formData.set("Submission date and time", new Date().toLocaleString("en-US", {
+          dateStyle: "long",
+          timeStyle: "short"
+        }));
+
+        const response = await fetch("https://formsubmit.co/ajax/alexander.chakhoyan@aschome.com", {
+          method: "POST",
+          headers: { "Accept": "application/json" },
+          body: formData
+        });
+
+        if (!response.ok) throw new Error("Submission failed");
+
+        form.innerHTML = `
+          <section class="success-card">
+            <p class="kicker">Submission received</p>
+            <h2>Thank you for sharing your story.</h2>
+            <p>Your responses have been sent to the ASC Marketing team.</p>
+          </section>`;
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch {
+        error.textContent = "We couldn’t send your responses. Please check your connection and try again.";
+        error.hidden = false;
+        button.disabled = false;
+        button.textContent = "Submit questionnaire →";
+      }
+    });
+  </script>
+</body>
+</html>
+
